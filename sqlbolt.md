@@ -1,15 +1,19 @@
-# sqlBOlt Docs
+# SQLBolt Docs
 
 ## Queries
-1. https://sqlbolt.com/lesson/select_queries_with_constraints
-2. https://sqlbolt.com/lesson/select_queries_with_constraints_pt_2
-3. Sorting and Filtering Queries
-	1. https://sqlbolt.com/lesson/filtering_sorting_query_results
-	2. Distinct = Agar tidak ada duplicate
-	3. LIMIT = batas angka yang diambil
-	4. OFFSET = batas angka dimulai
-	5. North America task
-	
+
+1. Select queries with constraints: https://sqlbolt.com/lesson/select_queries_with_constraints
+2. Select queries with constraints (Part 2): https://sqlbolt.com/lesson/select_queries_with_constraints_pt_2
+3. Sorting & filtering queries: https://sqlbolt.com/lesson/filtering_sorting_query_results
+
+### Notes
+
+- `DISTINCT`: agar tidak ada data duplikat.
+- `LIMIT`: batas jumlah baris yang diambil.
+- `OFFSET`: mulai mengambil dari baris ke-n.
+
+### North America tasks
+
 ```sql
 SELECT * FROM north_american_cities;
 SELECT city, population FROM north_american_cities WHERE country = "Canada";
@@ -21,47 +25,53 @@ SELECT * FROM north_american_cities WHERE country = "United States" ORDER BY pop
 
 ## Inner Join
 
-INNER JOIN dan ON jadi inner join itu nyatuin table satu dan lainnya. Dan tiap table itu ada primary_key agar nnti nyatu dan keyword nya ON
+INNER JOIN + `ON` digunakan untuk menggabungkan dua tabel. Biasanya tiap tabel punya **primary key** (misalnya `Movies.id`) yang dipasangkan dengan **foreign key** (misalnya `Boxoffice.movie_id`) pada tabel lain.
 
-```SQL
+```sql
 SELECT * FROM movies;
+
 SELECT Movies.Title, Boxoffice.Domestic_sales, Boxoffice.International_sales
 FROM Movies
 INNER JOIN Boxoffice
-ON Movies.id = Boxoffice.Movie_id;
+  ON Movies.id = Boxoffice.Movie_id;
+
 SELECT Movies.Title, Boxoffice.International_sales, Boxoffice.Domestic_sales
 FROM Movies
 INNER JOIN Boxoffice
-ON Movies.id = Boxoffice.Movie_id
+  ON Movies.id = Boxoffice.Movie_id
 WHERE Boxoffice.International_sales > Boxoffice.Domestic_sales;
+
 SELECT Movies.Title, Boxoffice.Rating
 FROM Movies
 INNER JOIN Boxoffice
-ON Movies.Id = Boxoffice.Movie_id
+  ON Movies.Id = Boxoffice.Movie_id
 ORDER BY Rating DESC;
 ```
 
 ## Outer Join
-Outer join ini bedanya sama inner join karena kadang ada tabel data baru, kosong yang tidak ada pasangan namun kita mau menggabungkan satu tabel ke tabel lain. Maka kita perlu LEFT, RIGHT,FULL JOIN untuk menggabungkan tabel satu dan tabel lain dan mempertahankan data yang null itu menggunakan join tadi.
 
-```SQL
+Outer join berbeda dengan inner join karena kita tetap ingin mempertahankan baris dari salah satu tabel meskipun tidak punya pasangan di tabel lain (hasilnya bisa `NULL`). Karena itu kita pakai `LEFT JOIN`, `RIGHT JOIN`, atau `FULL JOIN`.
+
+```sql
 SELECT DISTINCT Building FROM Employees;
 SELECT * FROM Buildings;
+
 SELECT DISTINCT Buildings.Building_name, Employees.Role
 FROM Buildings
 LEFT JOIN Employees
-ON Buildings.Building_name = Employees.Building;
+  ON Buildings.Building_name = Employees.Building;
 ```
 
-## Null
+## NULL
 
-```SQL 
+```sql
 SELECT Employees.Name, Employees.Role
 FROM Employees
 WHERE Employees.Building IS NULL;
+
 SELECT Buildings.Building_name, Employees.Name
 FROM Buildings
 LEFT JOIN Employees
-ON Buildings.Building_name = Employees.Building
+  ON Buildings.Building_name = Employees.Building
 WHERE Employees.Name IS NULL;
 ```
